@@ -1,12 +1,12 @@
 Summary:	Socket wrapper library
 Summary(pl.UTF-8):	Biblioteka obudowująca dla gniazd
 Name:		socket_wrapper
-Version:	1.5.0
+Version:	1.5.3
 Release:	1
 License:	BSD
 Group:		Libraries
 Source0:	https://download.samba.org/pub/cwrap/%{name}-%{version}.tar.gz
-# Source0-md5:	d11c946118d50bd7c8a18ca43cf0f11c
+# Source0-md5:	0ffcf5b3761b16271e4cef00f5cfcd1c
 URL:		https://cwrap.org/socket_wrapper.html
 BuildRequires:	cmake >= 3.10.0
 # for tests
@@ -102,10 +102,10 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc AUTHORS CHANGELOG LICENSE README.md TODO
-%attr(755,root,root) %{_libdir}/libsocket_wrapper.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsocket_wrapper.so.0
-%attr(755,root,root) %{_libdir}/libsocket_wrapper.so
+%doc AUTHORS CHANGELOG.md LICENSE README.md TODO
+%{_libdir}/libsocket_wrapper.so.*.*.*
+%ghost %{_libdir}/libsocket_wrapper.so.0
+%{_libdir}/libsocket_wrapper.so
 %{_pkgconfigdir}/socket_wrapper.pc
 %dir %{_libdir}/cmake/socket_wrapper
 %{_libdir}/cmake/socket_wrapper/socket_wrapper-config*.cmake
@@ -113,12 +113,12 @@ rm -rf $RPM_BUILD_ROOT
 
 %files noop
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libsocket_wrapper_noop.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsocket_wrapper_noop.so.0
+%{_libdir}/libsocket_wrapper_noop.so.*.*.*
+%ghost %{_libdir}/libsocket_wrapper_noop.so.0
 
 %files noop-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libsocket_wrapper_noop.so
+%{_libdir}/libsocket_wrapper_noop.so
 %{_includedir}/socket_wrapper.h
 %{_pkgconfigdir}/socket_wrapper_noop.pc
 %dir %{_libdir}/cmake/socket_wrapper
